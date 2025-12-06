@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --primary-red: #DC2626;
+  --secondary-red: #991B1B;
+  --accent-red: #EF4444;
+  --dark-bg: #1F2937;
+  --light-bg: #F9FAFB;
+}
+
+/* Custom Red Theme Overrides */
+.text-primary-red { color: var(--primary-red); }
+.bg-primary-red { background-color: var(--primary-red); }
+.border-primary-red { border-color: var(--primary-red); }
+
+.hover\:bg-primary-red:hover { background-color: var(--primary-red); }
+.hover\:text-primary-red:hover { color: var(--primary-red); }
+
+.focus\:ring-red-500:focus { --tw-ring-color: #ef4444; }
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border-t-4 border-transparent hover:border-red-600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #DC2626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #991B1B;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(220, 38, 38, 0.3);
+  border-radius: 50%;
+  border-top: 3px solid #DC2626;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
